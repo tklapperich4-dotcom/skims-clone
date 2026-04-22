@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M&A HVAC Inc — SEO & AEO Audit</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0c0c0e;
+      --surface: #141416;
+      --surface2: #1c1c1f;
+      --border: #2a2a2e;
+      --text: #f0f0f2;
+      --muted: #7a7a85;
+      --red: #ff4d4d;
+      --red-bg: rgba(255,77,77,0.08);
+      --yellow: #f5c518;
+      --yellow-bg: rgba(245,197,24,0.08);
+      --green: #22c55e;
+      --green-bg: rgba(34,197,94,0.08);
+      --blue: #3b82f6;
+      --blue-bg: rgba(59,130,246,0.08);
+      --accent: #f5c518;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      padding: 0 0 80px;
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0 36px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--yellow-bg);
+      color: var(--yellow);
+      border: 1px solid rgba(245,197,24,0.2);
+    }
+    .badge.red { background: var(--red-bg); color: var(--red); border-color: rgba(255,77,77,0.2); }
+    .date { color: var(--muted); font-size: 13px; }
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    h1 span { color: var(--muted); }
+    .subtitle { color: var(--muted); font-size: 15px; }
+    .subtitle a { color: var(--blue); text-decoration: none; }
+    .subtitle a:hover { text-decoration: underline; }
+
+    /* SCORE CARDS */
+    .scorecard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 32px 0;
+    }
+    .score-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .score-num {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .score-num.red { color: var(--red); }
+    .score-num.yellow { color: var(--yellow); }
+    .score-num.green { color: var(--green); }
+    .score-label { font-size: 12px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* OVERALL VERDICT */
+    .verdict {
+      background: var(--red-bg);
+      border: 1px solid rgba(255,77,77,0.25);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin: 0 0 36px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .verdict-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .verdict-text strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 15px; }
+    .verdict-text p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+    /* SECTIONS */
+    .section { margin: 36px 0; }
+    h2 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* FINDING ROWS */
+    .finding {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
+      align-items: start;
+    }
+    .finding-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .finding-dot.red { background: var(--red); box-shadow: 0 0 6px rgba(255,77,77,0.5); }
+    .finding-dot.yellow { background: var(--yellow); box-shadow: 0 0 6px rgba(245,197,24,0.5); }
+    .finding-dot.green { background: var(--green); box-shadow: 0 0 6px rgba(34,197,94,0.5); }
+    .finding-title { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+    .finding-desc { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .finding-desc code {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 12px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      color: var(--text);
+    }
+    .severity {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      align-self: start;
+    }
+    .severity.critical { background: var(--red-bg); color: var(--red); border: 1px solid rgba(255,77,77,0.2); }
+    .severity.high { background: rgba(249,115,22,0.08); color: #f97316; border: 1px solid rgba(249,115,22,0.2); }
+    .severity.medium { background: var(--yellow-bg); color: var(--yellow); border: 1px solid rgba(245,197,24,0.2); }
+    .severity.low { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(59,130,246,0.2); }
+    .severity.pass { background: var(--green-bg); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+
+    /* COMPETITOR TABLE */
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); }
+    thead { background: var(--surface2); }
+    th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 12px 16px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    td.highlight { color: var(--red); font-weight: 600; }
+    td.good { color: var(--green); }
+
+    /* PITCH BOX */
+    .pitch {
+      background: linear-gradient(135deg, rgba(59,130,246,0.06), rgba(245,197,24,0.04));
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 36px;
+    }
+    .pitch h3 { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+    .pitch-items { display: flex; flex-direction: column; gap: 8px; }
+    .pitch-item {
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .pitch-item::before { content: '→'; color: var(--blue); flex-shrink: 0; font-weight: 700; }
+
+    /* FOOTER */
+    .audit-footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: gap;
+      gap: 12px;
+    }
+    .audit-footer p { font-size: 12px; color: var(--muted); }
+    .kd-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .kd-badge span { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 24px; }
+      .finding { grid-template-columns: auto 1fr; }
+      .severity { grid-column: 2; grid-row: 2; }
+      .scorecard { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="container">
+    <div class="header-meta">
+      <span class="badge red">Critical Issues Found</span>
+      <span class="date">Audit Date: April 21, 2026</span>
+    </div>
+    <h1>M &amp; A HVAC Inc <span>— SEO &amp; AEO Audit</span></h1>
+    <p class="subtitle">
+      <a href="https://mahvacinc.com" target="_blank" rel="noopener">mahvacinc.com</a>
+      &nbsp;·&nbsp; Los Angeles County, CA 91344 &nbsp;·&nbsp; (818) 277-0629
+    </p>
+
+    <div class="scorecard">
+      <div class="score-item">
+        <div class="score-num red">2<span style="font-size:22px">/10</span></div>
+        <div class="score-label">Overall Score</div>
+      </div>
+      <div class="score-item">
+        <div class="score-num red">1<span style="font-size:22px">/10</span></div>
+        <div class="score-label">Technical SEO</div>
+      </div>
+      <div class="score-item">
+        <div class="score-num red">2<span style="font-size:22px">/10</span></div>
+        <div class="score-label">Local SEO</div>
+      </div>
+      <div class="score-item">
+        <div class="score-num red">0<span style="font-size:22px">/10</span></div>
+        <div class="score-label">AEO / AI Visibility</div>
+      </div>
+      <div class="score-item">
+        <div class="score-num yellow">4<span style="font-size:22px">/10</span></div>
+        <div class="score-label">Site Design</div>
+      </div>
+      <div class="score-item">
+        <div class="score-num red">1<span style="font-size:22px">/10</span></div>
+        <div class="score-label">Content Depth</div>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <div class="verdict-icon">⚠️</div>
+      <div class="verdict-text">
+        <strong>Effectively invisible on Google and AI search engines — including for their own business name.</strong>
+        <p>M&amp;A HVAC has strong copy and a real service area but zero organic presence. Searching "M&amp;A HVAC Los Angeles" returns a competitor domain (mahvacservices.com) before their own site. With only 2 pages indexed, no sitemap, no schema, and no ranking for any HVAC keyword in LA County, the business is entirely dependent on Yelp. Competitors with decades of SEO momentum are capturing every lead.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TECHNICAL SEO -->
+  <div class="section">
+    <h2>Technical SEO</h2>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">No sitemap.xml</div>
+        <div class="finding-desc">
+          <code>mahvacinc.com/sitemap.xml</code> returns a 404. Google has no roadmap for crawling the site.
+          With only 2 pages indexed, additional pages added to the Wix site likely aren't being discovered.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">No meta description</div>
+        <div class="finding-desc">
+          The homepage has no <code>&lt;meta name="description"&gt;</code> tag. Google will auto-generate a snippet,
+          which is typically poor quality and reduces click-through rates from search results.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">No structured data (Schema.org)</div>
+        <div class="finding-desc">
+          Zero JSON-LD markup found. Missing <code>LocalBusiness</code>, <code>HVACBusiness</code>, <code>Review</code>,
+          <code>FAQPage</code>, and <code>Service</code> schemas. Structured data is required for rich snippets,
+          Google local pack visibility, and AI answer citations.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">No Open Graph or social meta tags</div>
+        <div class="finding-desc">
+          No <code>og:title</code>, <code>og:description</code>, <code>og:image</code>, or Twitter card tags.
+          Links shared on Facebook, iMessage, or LinkedIn will show no preview — a missed trust signal.
+        </div>
+      </div>
+      <span class="severity high">High</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">Broken page sections (mid-page content not rendering)</div>
+        <div class="finding-desc">
+          Large empty white/gray blocks appear between sections in full-page rendering.
+          Images or lazy-loaded content is failing to load, creating a poor user experience
+          and signaling a broken page to both users and crawlers.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot yellow"></div>
+      <div>
+        <div class="finding-title">Built on Wix — SEO ceiling is low</div>
+        <div class="finding-desc">
+          Wix limits control over page speed, canonical tags, custom schema injection, and server-side rendering.
+          The platform generates bloated HTML and slow Core Web Vitals by default,
+          both of which are Google ranking factors.
+        </div>
+      </div>
+      <span class="severity medium">Medium</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot green"></div>
+      <div>
+        <div class="finding-title">robots.txt is correctly configured</div>
+        <div class="finding-desc">
+          The <code>robots.txt</code> file exists and correctly allows all crawlers including Googlebot,
+          Bingbot, Twitterbot, and Facebookbot. No crawl blocking issues.
+        </div>
+      </div>
+      <span class="severity pass">Pass</span>
+    </div>
+  </div>
+
+  <!-- LOCAL SEO -->
+  <div class="section">
+    <h2>Local SEO</h2>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">Not ranking for any HVAC keywords in LA County</div>
+        <div class="finding-desc">
+          A search for "HVAC repair Los Angeles County" returns Brody Pennell, Affordable Air, NexGen,
+          Service Genius, Lions HVAC, and others — M&amp;A HVAC does not appear anywhere in the top results.
+          The business is effectively invisible for its primary search category.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">No Google Business Profile presence detected</div>
+        <div class="finding-desc">
+          No Google Maps listing or GBP was surfaced in searches for "M&amp;A HVAC INC 91344."
+          Without a verified GBP, the business cannot appear in the Google Local 3-Pack —
+          the single highest-converting HVAC placement in local search.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">No phone number above the fold</div>
+        <div class="finding-desc">
+          For emergency HVAC (the core use case), the phone number must be the first thing visible.
+          The current hero has a CTA button but no prominently displayed phone number.
+          HVAC leads are high-intent and time-sensitive — friction kills conversions.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">No service area pages</div>
+        <div class="finding-desc">
+          The site has no dedicated pages for cities or neighborhoods served (Granada Hills, Chatsworth,
+          Northridge, Sylmar, etc.). City-specific landing pages are essential for local pack rankings
+          and long-tail keyword capture across LA County.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">Competitor domain stealing branded searches</div>
+        <div class="finding-desc">
+          Searching "M&amp;A HVAC Los Angeles" on Google surfaces <code>mahvacservices.com</code> —
+          a different HVAC company with a nearly identical name — before M&amp;A HVAC's own site.
+          Customers googling their business name are landing on a competitor.
+          This is brand equity being actively drained with zero defense.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">Does not rank for "Los Angeles HVAC" — at all</div>
+        <div class="finding-desc">
+          A direct search for "M&amp;A HVAC INC Los Angeles CA" returns their Yelp listing first,
+          followed by <code>mahvacinc.com/about-us</code> — only when searching their exact domain name.
+          For any generic HVAC search in Los Angeles, the site is completely absent from results.
+          Every potential customer searching organically goes to a competitor.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot yellow"></div>
+      <div>
+        <div class="finding-title">Yelp presence exists but underleveraged</div>
+        <div class="finding-desc">
+          M&amp;A HVAC has a Yelp listing with 55 photos — a positive signal.
+          However, without consistent NAP (Name, Address, Phone) across directories
+          (Yelp, BBB, Angi, HomeAdvisor, Nextdoor), citation inconsistency hurts local rankings.
+        </div>
+      </div>
+      <span class="severity medium">Medium</span>
+    </div>
+  </div>
+
+  <!-- AEO -->
+  <div class="section">
+    <h2>AEO — Answer Engine Optimization (ChatGPT, Perplexity, Google AI Overviews)</h2>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">Zero presence in AI-generated answers</div>
+        <div class="finding-desc">
+          When AI engines (ChatGPT, Perplexity, Google AI Overviews) answer queries like
+          "best HVAC company in Los Angeles" or "who to call for AC repair in LA County,"
+          they consistently cite Brody Pennell, So Cal Air, Affordable Air, and Service Genius.
+          M&amp;A HVAC is not mentioned in any AI answer. AEO is quickly becoming the
+          primary discovery channel — being absent here means being invisible to an
+          entirely new class of high-intent searches.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">No FAQ or HowTo content — missing every snippet opportunity</div>
+        <div class="finding-desc">
+          There are no FAQ pages, how-to articles, or structured Q&amp;A content anywhere on the site.
+          HVAC is one of the highest-opportunity verticals for featured snippets and AI answer citations:
+          "how much does AC repair cost in Los Angeles?", "what size HVAC unit do I need for my home?",
+          "how long does furnace installation take?", "signs your AC needs replacing" —
+          these are all zero-coverage questions with high search volume that a single page could own.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">No E-E-A-T signals (Experience, Expertise, Authority, Trust)</div>
+        <div class="finding-desc">
+          No CA contractor license number displayed on-page, no technician bios, no certifications
+          (NATE, EPA 608), no press mentions, no case studies, and near-zero backlinks.
+          Google's Quality Rater Guidelines and AI systems explicitly weight E-E-A-T for
+          "Your Money or Your Life" categories — HVAC qualifies. The about-us page is the
+          only trust-building page indexed, and it's thin.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">No backlink profile — domain authority near zero</div>
+        <div class="finding-desc">
+          No backlinks from local directories, news sites, neighborhood blogs, or industry sources
+          were found. Domain authority is effectively zero. AI systems and Google both use
+          inbound link signals to determine which businesses to cite in answers.
+          Without backlinks, even good content won't get referenced.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">Bilingual service advantage is invisible to AI</div>
+        <div class="finding-desc">
+          M&amp;A HVAC serves customers in English, Spanish, and Armenian — a significant differentiator
+          in the 91344 zip code (Granada Hills), which has a large Armenian population.
+          This is not mentioned in any structured data, not on a dedicated page, and not
+          optimized for queries like "HVAC company that speaks Armenian in Los Angeles" —
+          a low-competition, high-intent search with zero rivals.
+        </div>
+      </div>
+      <span class="severity high">High</span>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="section">
+    <h2>Content Depth</h2>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">Only 2 pages indexed by Google</div>
+        <div class="finding-desc">
+          A <code>site:mahvacinc.com</code> search returns only the homepage and <code>/about-us/</code>.
+          There are no service pages (AC repair, furnace installation, duct cleaning, etc.),
+          no city/neighborhood pages, and no blog content. Every indexed page represents
+          a potential ranking opportunity — this site has almost none.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot red"></div>
+      <div>
+        <div class="finding-title">No dedicated service pages</div>
+        <div class="finding-desc">
+          Services like AC repair, AC installation, furnace repair, duct cleaning, mini-split installation,
+          and preventive maintenance each deserve a standalone page with full keyword coverage.
+          Competitors have 20–50+ pages; M&amp;A HVAC has 2.
+        </div>
+      </div>
+      <span class="severity critical">Critical</span>
+    </div>
+
+    <div class="finding">
+      <div class="finding-dot yellow"></div>
+      <div>
+        <div class="finding-title">Hero copy is strong — a real asset</div>
+        <div class="finding-desc">
+          The headline "Your AC Died. It's 97 Degrees. And Every Other Company Said 'Maybe Next Week.'"
+          is genuinely excellent — pain-point specific, emotionally resonant, and conversion-focused.
+          The copy quality is significantly above average for local HVAC sites. This is a foundation worth building on.
+        </div>
+      </div>
+      <span class="severity pass">Pass</span>
+    </div>
+  </div>
+
+  <!-- COMPETITOR TABLE -->
+  <div class="section">
+    <h2>Competitive Landscape — LA County HVAC</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Est.</th>
+            <th>Google Reviews</th>
+            <th>Pages Indexed</th>
+            <th>AI Cited</th>
+            <th>GBP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Brody Pennell</strong></td>
+            <td>1945</td>
+            <td class="good">3,000+</td>
+            <td class="good">100+</td>
+            <td class="good">Yes</td>
+            <td class="good">Verified</td>
+          </tr>
+          <tr>
+            <td><strong>Affordable Air LA</strong></td>
+            <td>~2005</td>
+            <td class="good">1,000+</td>
+            <td class="good">50+</td>
+            <td class="good">Yes</td>
+            <td class="good">Verified</td>
+          </tr>
+          <tr>
+            <td><strong>NexGen</strong></td>
+            <td>~2010</td>
+            <td class="good">2,000+</td>
+            <td class="good">80+</td>
+            <td class="good">Yes</td>
+            <td class="good">Verified</td>
+          </tr>
+          <tr>
+            <td><strong>Service Genius</strong></td>
+            <td>~2008</td>
+            <td class="good">500+</td>
+            <td class="good">40+</td>
+            <td class="good">Yes</td>
+            <td class="good">Verified</td>
+          </tr>
+          <tr style="background: rgba(255,77,77,0.04);">
+            <td><strong>M&amp;A HVAC Inc</strong></td>
+            <td>~2020</td>
+            <td class="highlight">Unknown / 0 visible</td>
+            <td class="highlight">2</td>
+            <td class="highlight">No</td>
+            <td class="highlight">Not detected</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PITCH BOX -->
+  <div class="pitch">
+    <h3>What a proper rebuild fixes</h3>
+    <div class="pitch-items">
+      <div class="pitch-item">Replace Wix with a fast, SEO-native site — full control over schema, meta, canonical, and Core Web Vitals.</div>
+      <div class="pitch-item">Create 20+ indexed pages: 8 service pages, 10 city/neighborhood pages, 1 FAQ page, 1 review/trust page.</div>
+      <div class="pitch-item">Inject LocalBusiness + HVACBusiness + FAQPage + Review JSON-LD schema on every relevant page.</div>
+      <div class="pitch-item">Submit sitemap to Google Search Console and Bing Webmaster Tools. Set up GBP correctly.</div>
+      <div class="pitch-item">Add phone number prominently above the fold — tap-to-call on mobile.</div>
+      <div class="pitch-item">Fix and leverage the hero copy — it's the best asset they have. Build the rest of the site around that voice.</div>
+      <div class="pitch-item">Build citation consistency across Yelp, Google, BBB, Angi, HomeAdvisor, Nextdoor, and Thumbtack.</div>
+      <div class="pitch-item">The bilingual service (English + Spanish + Armenian) is a competitive differentiator — make it prominent for AEO.</div>
+    </div>
+  </div>
+
+  <div class="audit-footer">
+    <p>Audit generated April 21, 2026 · Data sources: Google Search, site crawl, WebFetch, Yelp</p>
+    <div class="kd-badge">Klapperich <span>Digital</span></div>
+  </div>
+
+</div>
+</body>
+</html>
